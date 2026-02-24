@@ -1,0 +1,71 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Queries (Worker/Employer/Admin)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "job_search_agent",
+        "type": "Agent",
+        "label": "Job Search Assistant Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699dd15b312228fd8d64d91e",
+        "config": {
+          "name": "Job Search Assistant Agent",
+          "description": "Interprets worker search queries (text or speech-to-text transcription) in multiple languages, extracts job type, skill keywords, and location intent, and returns structured search filters for the frontend to query the jobs database",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "capabilities": ["text"],
+          "tools": [],
+          "response_schema_file": "response_schemas/job_search_assistant_agent_response.json"
+        }
+      },
+      {
+        "id": "job_posting_agent",
+        "type": "Agent",
+        "label": "Job Posting Assistant Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699dd15b312228fd8d64d920",
+        "config": {
+          "name": "Job Posting Assistant Agent",
+          "description": "Helps employers create well-structured job postings from natural language or voice descriptions; extracts job type, category, required skills, working hours, payment, and location into a formatted listing",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.4,
+          "top_p": 0.95,
+          "capabilities": ["text"],
+          "tools": [],
+          "response_schema_file": "response_schemas/job_posting_assistant_agent_response.json"
+        }
+      },
+      {
+        "id": "admin_insights_agent",
+        "type": "Agent",
+        "label": "Admin Insights Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699dd15bd6de05974a3c6d15",
+        "config": {
+          "name": "Admin Insights Agent",
+          "description": "Answers admin queries about platform activity, generates summaries of user registrations, job postings, flagged content, and review trends based on provided data context",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "capabilities": ["text"],
+          "tools": [],
+          "response_schema_file": "response_schemas/admin_insights_agent_response.json"
+        }
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "job_search_agent" },
+      { "source": "input_node", "target": "job_posting_agent" },
+      { "source": "input_node", "target": "admin_insights_agent" }
+    ]
+  }
+}

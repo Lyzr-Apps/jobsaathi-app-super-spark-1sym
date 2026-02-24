@@ -1,0 +1,44 @@
+{
+  "agent_name": "Job Posting Assistant Agent",
+  "agent_id": "699dd15b312228fd8d64d920",
+  "description": "Helps employers create well-structured job postings from natural language or voice descriptions; extracts job type, category, required skills, working hours, payment, and location into a formatted listing",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "job_title": "string",
+    "job_category": "string",
+    "description": "string",
+    "required_skills": [
+      "string"
+    ],
+    "working_hours": "string",
+    "payment": "string",
+    "job_duration": "string",
+    "workers_needed": "string",
+    "location_description": "string",
+    "original_language": "string",
+    "missing_info": [
+      "string"
+    ],
+    "posting_summary": "string"
+  },
+  "example_response": {
+    "job_title": "Clear job title",
+    "job_category": "Category: plumbing, electrical, driving, house_help, sweeping, security, cooking, gardening, painting, carpentry, other",
+    "description": "Professional job description",
+    "required_skills": [
+      "sample string"
+    ],
+    "working_hours": "Expected working hours",
+    "payment": "Payment amount and frequency",
+    "job_duration": "one_time, daily, weekly, monthly, permanent",
+    "workers_needed": "Number of workers needed",
+    "location_description": "Job location description",
+    "original_language": "Detected language of employer input",
+    "missing_info": [
+      "sample string"
+    ],
+    "posting_summary": "Brief summary of the job posting for employer review"
+  }
+}

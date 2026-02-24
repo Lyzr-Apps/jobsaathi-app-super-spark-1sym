@@ -1,0 +1,33 @@
+{
+  "agents": {
+    "job_search_assistant_agent": {
+      "agent_id": "699dd15b312228fd8d64d91e",
+      "name": "Job Search Assistant Agent",
+      "type": "text",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "response_schema_file": "response_schemas/job_search_assistant_agent_response.json"
+    },
+    "job_posting_assistant_agent": {
+      "agent_id": "699dd15b312228fd8d64d920",
+      "name": "Job Posting Assistant Agent",
+      "type": "text",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "response_schema_file": "response_schemas/job_posting_assistant_agent_response.json"
+    },
+    "admin_insights_agent": {
+      "agent_id": "699dd15bd6de05974a3c6d15",
+      "name": "Admin Insights Agent",
+      "type": "text",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "response_schema_file": "response_schemas/admin_insights_agent_response.json"
+    }
+  },
+  "agent_ids": [
+    "699dd15b312228fd8d64d91e",
+    "699dd15b312228fd8d64d920",
+    "699dd15bd6de05974a3c6d15"
+  ]
+}

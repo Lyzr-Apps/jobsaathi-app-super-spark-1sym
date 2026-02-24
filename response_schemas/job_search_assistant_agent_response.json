@@ -1,0 +1,32 @@
+{
+  "agent_name": "Job Search Assistant Agent",
+  "agent_id": "699dd15b312228fd8d64d91e",
+  "description": "Interprets worker search queries (text or speech-to-text transcription) in multiple languages, extracts job type, skill keywords, and location intent, and returns structured search filters for the frontend to query the jobs database",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "job_type": "string",
+    "skills": [
+      "string"
+    ],
+    "location_intent": "string",
+    "urgency": "string",
+    "pay_preference": "string",
+    "original_language": "string",
+    "translated_query": "string",
+    "search_summary": "string"
+  },
+  "example_response": {
+    "job_type": "The primary job category identified (e.g., plumber, electrician, driver, house_help, sweeper, watchman, cook, gardener)",
+    "skills": [
+      "sample string"
+    ],
+    "location_intent": "Location preference: nearby, specific area name, or city",
+    "urgency": "How urgent: immediate, today, this_week, flexible",
+    "pay_preference": "Pay preference if mentioned, otherwise empty string",
+    "original_language": "Detected language of the query",
+    "translated_query": "English translation of the query",
+    "search_summary": "A brief human-readable summary of what the worker is looking for"
+  }
+}
